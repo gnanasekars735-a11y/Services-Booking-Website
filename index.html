@@ -17,7 +17,76 @@ footer{text-align:center;padding:20px;color:#666}
 @media(max-width:600px){.grid{grid-template-columns:1fr;padding:14px}}
 </style>
 </head>
-<body>
+
+  <section style="padding:30px; background:#f4f6f8;">
+<h2 style="text-align:center;">Book a Service</h2>
+<form id="bookingForm" style="max-width:450px; margin:auto; background:white; padding:25px; border-radius:10px;">
+<label>Your Name</label><br>
+<input id="name" type="text" placeholder="Enter your name" style="width:100%; padding:10px; margin:5px 0;">
+<p id="nameError" style="color:red;"></p>
+
+<label>Phone Number</label><br>
+<input id="phone" type="text" placeholder="Enter 10 digit phone number" style="width:100%; padding:10px; margin:5px 0;">
+<p id="phoneError" style="color:red;"></p>
+
+<label>Select Service</label><br>
+<select id="service" style="width:100%; padding:10px; margin:5px 0;">
+<option value="">Select a service</option>
+<option>Home Cleaning</option>
+<option>Plumbing</option>
+<option>Electrician</option>
+<option>AC Service</option>
+</select>
+<p id="serviceError" style="color:red;"></p>
+
+<label>Booking Date</label><br>
+<input id="date" type="date" style="width:100%; padding:10px; margin:5px 0;">
+<p id="dateError" style="color:red;"></p>
+
+<button type="submit" style="width:100%; padding:12px; background:#007bff; color:white; border:none; border-radius:5px;">Book Now</button>
+<p id="success" style="color:green; text-align:center;"></p>
+</form>
+</section>
+
+<script>
+document.getElementById("bookingForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+  let name = document.getElementById("name").value.trim();
+  let phone = document.getElementById("phone").value.trim();
+  let service = document.getElementById("service").value;
+  let date = document.getElementById("date").value;
+  let valid = true;
+
+  document.getElementById("nameError").innerText = "";
+  document.getElementById("phoneError").innerText = "";
+  document.getElementById("serviceError").innerText = "";
+  document.getElementById("dateError").innerText = "";
+  document.getElementById("success").innerText = "";
+
+  if (name === "") {
+    document.getElementById("nameError").innerText = "Name is required";
+    valid = false;
+  }
+  if (!/^[0-9]{10}$/.test(phone)) {
+    document.getElementById("phoneError").innerText = "Enter a valid 10 digit phone number";
+    valid = false;
+  }
+  if (service === "") {
+    document.getElementById("serviceError").innerText = "Please select a service";
+    valid = false;
+  }
+  if (date === "") {
+    document.getElementById("dateError").innerText = "Please select a booking date";
+    valid = false;
+  } else if (new Date(date) < new Date(new Date().toDateString())) {
+    document.getElementById("dateError").innerText = "Booking date cannot be in the past";
+    valid = false;
+  }
+  if (valid) {
+    document.getElementById("success").innerText = "Booking successful! We will contact you soon.";
+  }
+});
+</script><body>
 <header>
 <h1>Service Booking</h1>
 <p>Book trusted services easily</p>
