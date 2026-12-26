@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Services Booking Website</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#f4f6fb;color:#222}
+header{background:#2563eb;color:#fff;text-align:center;padding:28px 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;padding:20px;max-width:1200px;margin:auto}
+.card{background:#fff;border-radius:14px;padding:18px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.card h3{margin:0 0 10px}
+.price{font-size:22px;font-weight:bold;color:#2563eb}
+button{width:100%;padding:11px;border:0;border-radius:8px;background:#2563eb;color:#fff;font-weight:bold;cursor:pointer}
+footer{text-align:center;padding:20px;color:#666}
+@media(max-width:600px){.grid{grid-template-columns:1fr;padding:14px}}
+</style>
+</head>
+<body>
+<header>
+<h1>Service Booking</h1>
+<p>Book trusted services easily</p>
+</header>
+<main class="grid" id="services"></main>
+<footer>SWYNEX Internship - Task 1</footer>
+<script>
+const services=[
+["S001","Haircut",30,299,"10:00 AM"],["S002","Facial",60,799,"11:00 AM"],
+["S003","Home Cleaning",120,1499,"09:00 AM"],["S004","Plumbing Repair",60,499,"12:00 PM"],
+["S005","Electrician Visit",45,399,"01:00 PM"],["S006","AC Service",90,999,"10:30 AM"],
+["S007","Car Wash",45,599,"08:00 AM"],["S008","Bike Service",90,899,"09:30 AM"],
+["S009","Massage Therapy",60,1199,"04:00 PM"],["S010","Makeup Service",90,1999,"11:30 AM"],
+["S011","Yoga Session",60,499,"06:00 AM"],["S012","Tutoring Session",60,699,"05:00 PM"],
+["S013","Photography",120,2999,"10:00 AM"],["S014","Catering Service",180,4999,"12:00 PM"],
+["S015","Pest Control",90,1299,"02:00 PM"],["S016","Painting Service",240,3999,"09:00 AM"],
+["S017","Carpentry Work",120,999,"03:00 PM"],["S018","Appliance Repair",60,599,"01:30 PM"],
+["S019","Laundry Service",60,399,"08:30 AM"],["S020","Pet Grooming",60,799,"11:00 AM"],
+["S021","Fitness Training",60,899,"07:00 AM"],["S022","Interior Design",120,2499,"04:30 PM"],
+["S023","Event Decoration",180,3499,"10:00 AM"],["S024","Computer Repair",60,699,"02:30 PM"]
+];
+document.getElementById("services").innerHTML=services.map(s=>`
+<article class="card">
+<h3>${s[1]}</h3>
+<p>Service ID: ${s[0]}</p>
+<p>Duration: ${s[2]} minutes</p>
+<p>Available Slot: ${s[4]}</p>
+<p class="price">₹${s[3]}</p>
+<button onclick="alert('${s[1]} booked for ${s[4]}')">Book Now</button>
+</article>`).join("");
+</script>
+</body>
+</html>
